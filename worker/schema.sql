@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  username TEXT NOT NULL DEFAULT '',
+  first_name TEXT NOT NULL DEFAULT 'Player',
+  mmr INTEGER NOT NULL DEFAULT 1000,
+  best_wins INTEGER NOT NULL DEFAULT 0,
+  total_wins INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS runs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  round INTEGER NOT NULL DEFAULT 1,
+  lives INTEGER NOT NULL DEFAULT 3,
+  wins INTEGER NOT NULL DEFAULT 0,
+  win_streak INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS snapshots (
+  id TEXT PRIMARY KEY,
+  run_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  username TEXT NOT NULL,
+  first_name TEXT NOT NULL,
+  round INTEGER NOT NULL,
+  mmr INTEGER NOT NULL DEFAULT 1000,
+  squad_json TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_snapshots_round_mmr ON snapshots(round, mmr);
+CREATE INDEX IF NOT EXISTS idx_users_mmr ON users(mmr DESC);

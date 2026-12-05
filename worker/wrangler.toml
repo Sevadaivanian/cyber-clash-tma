@@ -1,0 +1,13 @@
+name = "cyber-clash-worker"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+[vars]
+DEV_MODE = "false"
+
+# Create D1 database with: npx wrangler d1 create cyber_clash_db
+# Then paste the resulting database_id below:
+[[d1_databases]]
+binding = "DB"
+database_name = "cyber_clash_db"
+database_id = "cda5be91-cf66-4ebd-9269-d3b7a10ab570"

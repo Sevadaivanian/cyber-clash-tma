@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Cyber Clash: Async Arena</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-pill" id="hud-round">Раунд 1/10</div>
+        <div class="hud-pill" id="hud-lives">❤️❤️❤️</div>
+        <div class="hud-pill credits" id="hud-credits">⚡ 10</div>
+        <button class="icon-btn" id="btn-leaderboard" title="Рейтинг">🏆</button>
+      </header>
+
+      <!-- Synergy Bar -->
+      <section class="synergy-bar" id="synergy-bar"></section>
+
+      <!-- Opponent Banner (visible in battle or challenge) -->
+      <div class="opponent-banner hidden" id="opponent-banner">
+        <span id="opponent-label">Противник: CyberBot</span>
+        <button class="speed-btn" id="btn-speed">1x</button>
+      </div>
+
+      <!-- Main 4x6 Arena Canvas -->
+      <main class="arena-wrap">
+        <canvas id="arena-canvas"></canvas>
+        <div class="arena-hint" id="arena-hint">Тапни юнита для перемещения или выбора</div>
+      </main>
+
+      <!-- Selected Unit / Module Inspector -->
+      <section class="inspector hidden" id="inspector"></section>
+
+      <!-- Bench Modules (if player bought modules) -->
+      <section class="module-bench hidden" id="module-bench"></section>
+
+      <!-- Bottom Shop & Controls -->
+      <footer class="shop-panel" id="shop-panel">
+        <div class="shop-grid" id="shop-grid"></div>
+        <div class="shop-actions">
+          <button class="btn secondary" id="btn-reroll">🔄 Обновить (2⚡)</button>
+          <button class="btn primary" id="btn-fight">⚔️ В БОЙ (0/3)</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal: Leaderboard / Run End -->
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

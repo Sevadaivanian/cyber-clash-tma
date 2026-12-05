@@ -1,0 +1,13 @@
+{
+  "name": "cyber-clash-tma",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:worker": "npm --prefix worker run dev",
+    "build": "npm --prefix frontend run build",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "test": "node --experimental-strip-types shared/engine.test.ts"
+  }
+}
